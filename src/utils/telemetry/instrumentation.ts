@@ -70,7 +70,7 @@ const DEFAULT_METRICS_EXPORT_INTERVAL_MS = 60000
 const DEFAULT_LOGS_EXPORT_INTERVAL_MS = 5000
 const DEFAULT_TRACES_EXPORT_INTERVAL_MS = 5000
 
-class TelemetryTimeoutError extends Error {}
+class TelemetryTimeoutError extends Error { }
 
 function telemetryTimeout(ms: number, message: string): Promise<never> {
   return new Promise((_, reject) => {
@@ -131,7 +131,7 @@ async function getOtlpReaders() {
   const exporterTypes = parseExporterTypes(process.env.OTEL_METRICS_EXPORTER)
   const exportInterval = parseInt(
     process.env.OTEL_METRIC_EXPORT_INTERVAL ||
-      DEFAULT_METRICS_EXPORT_INTERVAL_MS.toString(),
+    DEFAULT_METRICS_EXPORT_INTERVAL_MS.toString(),
   )
 
   const exporters = []
@@ -494,8 +494,8 @@ export async function initializeTelemetry() {
   const hostDetected = hostDetector.detect()
   const hostArchAttributes = hostDetected.attributes?.[SEMRESATTRS_HOST_ARCH]
     ? {
-        [SEMRESATTRS_HOST_ARCH]: hostDetected.attributes[SEMRESATTRS_HOST_ARCH],
-      }
+      [SEMRESATTRS_HOST_ARCH]: hostDetected.attributes[SEMRESATTRS_HOST_ARCH],
+    }
     : {}
   const hostArchResource = resourceFromAttributes(hostArchAttributes)
 
@@ -588,7 +588,7 @@ export async function initializeTelemetry() {
             new BatchLogRecordProcessor(exporter, {
               scheduledDelayMillis: parseInt(
                 process.env.OTEL_LOGS_EXPORT_INTERVAL ||
-                  DEFAULT_LOGS_EXPORT_INTERVAL_MS.toString(),
+                DEFAULT_LOGS_EXPORT_INTERVAL_MS.toString(),
               ),
             }),
         ),
@@ -634,7 +634,7 @@ export async function initializeTelemetry() {
           new BatchSpanProcessor(exporter, {
             scheduledDelayMillis: parseInt(
               process.env.OTEL_TRACES_EXPORT_INTERVAL ||
-                DEFAULT_TRACES_EXPORT_INTERVAL_MS.toString(),
+              DEFAULT_TRACES_EXPORT_INTERVAL_MS.toString(),
             ),
           }),
       )
@@ -808,13 +808,13 @@ function getOTLPExporterConfig() {
     const proxyAgent =
       mtlsConfig || caCerts
         ? new HttpsProxyAgent(proxyUrl, {
-            ...(mtlsConfig && {
-              cert: mtlsConfig.cert,
-              key: mtlsConfig.key,
-              passphrase: mtlsConfig.passphrase,
-            }),
-            ...(caCerts && { ca: caCerts }),
-          })
+          ...(mtlsConfig && {
+            cert: mtlsConfig.cert,
+            key: mtlsConfig.key,
+            passphrase: mtlsConfig.passphrase,
+          }),
+          ...(caCerts && { ca: caCerts }),
+        })
         : new HttpsProxyAgent(proxyUrl)
 
     return proxyAgent
